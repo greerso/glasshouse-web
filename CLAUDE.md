@@ -13,7 +13,7 @@ Run commands (`npm`, `npx`, etc.) directly. Optionally, use `nix develop` for a 
 ### Development
 - `npm run dev` - Start development server with Turbo, bound to 0.0.0.0 for mobile preview
 - `npm run dev:fast` - Dev server with increased memory and telemetry disabled
-- `npm run production:build` - Production build (what the `Dockerfile` runs; plain `npm run build` fails at page-data collection without these env vars). Outside the Docker image build, run it as `SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
+- `npm run production:build` - Production build (what the `Dockerfile` runs). Either build script fails at page-data collection without the env vars below. Outside the Docker image build, run `npx prisma generate && SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
 - `npm run start` - Start production server
 
 ### Testing
@@ -42,7 +42,7 @@ When you need to query the database directly (e.g. to find test data, verify sta
 **Before connecting, check which database `.env` points to:**
 - Read `DATABASE_URL` from `.env` and inspect the connection string
 - **Local** (e.g. `localhost`): safe to read and write freely
-- **Staging** (Glasshouse staging on Openship, `glasshouse.greerso.com`) or dev databases: safe to read, be careful with writes. Only treat a host as staging when you have confirmed it is Glasshouse staging.
+- **Staging** (Glasshouse staging on Openship, `glasshouse.greerso.com`): safe to read, be careful with writes. Only treat a host as staging when you have confirmed it is Glasshouse staging; a non-local dev database counts as production until confirmed.
 - **CRITICAL: Production**: any non-local `DATABASE_URL` you have not confirmed as staging. **DO NOT connect.** Inform the user that `DATABASE_URL` points to a possible production database and ask how they want to proceed. Never run queries against production without explicit user approval. (Upstream OpenCouncil host names such as `stagpool` or `production` do not apply to this fork.)
 
 **Schema discovery:**
