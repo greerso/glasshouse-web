@@ -84,13 +84,13 @@ describe('formatCurrency', () => {
 
 describe('formatDate', () => {
   it('should format date in Greek locale', () => {
-    const date = new Date('2024-01-15');
+    const date = new Date('2024-01-15T12:00:00');
     // Note: The exact format might vary depending on the environment's locale support
     expect(formatDate(date)).toMatch(/15.*Ιανουαρίου.*2024/);
   });
 
   it('should handle string dates', () => {
-    expect(formatDate(new Date('2024-01-15'))).toMatch(/15.*Ιανουαρίου.*2024/);
+    expect(formatDate(new Date('2024-01-15T12:00:00'))).toMatch(/15.*Ιανουαρίου.*2024/);
   });
 
   it('should throw error for invalid date', () => {
@@ -146,18 +146,18 @@ describe('formatDateRange', () => {
   };
 
   it('should format date range with both dates', () => {
-    const start = new Date('2024-01-01');
-    const end = new Date('2024-12-31');
+    const start = new Date('2024-01-01T12:00:00');
+    const end = new Date('2024-12-31T12:00:00');
     expect(formatDateRange(start, end, mockT)).toMatch(/from.*2024.*until.*2024/);
   });
 
   it('should format date range with only start date', () => {
-    const start = new Date('2024-01-01');
+    const start = new Date('2024-01-01T12:00:00');
     expect(formatDateRange(start, null, mockT)).toMatch(/from.*2024.*until.*present/);
   });
 
   it('should format date range with only end date', () => {
-    const end = new Date('2024-12-31');
+    const end = new Date('2024-12-31T12:00:00');
     expect(formatDateRange(null, end, mockT)).toMatch(/until.*2024/);
   });
 

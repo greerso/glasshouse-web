@@ -13,11 +13,11 @@ Run commands (`npm`, `npx`, etc.) directly. Optionally, use `nix develop` for a 
 ### Development
 - `npm run dev` - Start development server with Turbo, bound to 0.0.0.0 for mobile preview
 - `npm run dev:fast` - Dev server with increased memory and telemetry disabled
-- `npm run build` - Production build
+- `npm run production:build` - Production build (what the `Dockerfile` runs). Either build script fails at page-data collection without the env vars below. Outside the Docker image build, run `npx prisma generate && SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
 - `npm run start` - Start production server
 
 ### Testing
-- `npm test` - Run all tests (Jest + React Testing Library)
+- `npm test` - Run all tests (Jest + React Testing Library); passes under any `TZ`
 - `npm test -- path/to/file.test.ts` - Run specific test file
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:integration` - Run integration tests with testcontainers
@@ -42,8 +42,8 @@ When you need to query the database directly (e.g. to find test data, verify sta
 **Before connecting, check which database `.env` points to:**
 - Read `DATABASE_URL` from `.env` and inspect the connection string
 - **Local** (e.g. `localhost`): safe to read and write freely
-- **Staging** (contains `stagpool`) or dev databases: safe to read, be careful with writes
-- **CRITICAL: Production** (contains `production`): **DO NOT connect.** Inform the user that `DATABASE_URL` points to production and ask how they want to proceed. Never run queries against production without explicit user approval.
+- **Staging** (Glasshouse staging on Openship, `glasshouse.greerso.com`): safe to read, be careful with writes. Only treat a host as staging when you have confirmed it is Glasshouse staging; any other non-local database, including a dev database, counts as production.
+- **CRITICAL: Production**: any non-local `DATABASE_URL` you have not confirmed as staging. **DO NOT connect.** Inform the user that `DATABASE_URL` points to a possible production database and ask how they want to proceed. Never run queries against production without explicit user approval. (Upstream OpenCouncil host names such as `stagpool` or `production` do not apply to this fork.)
 
 **Schema discovery:**
 - Read `prisma/schema.prisma` to understand models and relations before writing queries. Model names are not always obvious (e.g. `Role` not `PersonRole`, `CouncilMeeting` not `Meeting`).
@@ -70,11 +70,7 @@ To verify a change in a running app (e.g. during PR review) without the magic-li
 
 ## Preview Server
 
-PR previews run on a NixOS droplet (`ssh root@159.89.98.26`), managed by [nix-openclaw](https://github.com/schemalabz/nix-openclaw). Each PR gets:
-- **App**: `https://pr-N.preview.opencouncil.gr` (port `3000 + N`)
-- **DB** (migration PRs): local PostgreSQL on port `5432 + N`, user/db both `opencouncil`, trust auth
-
-`psql` is on the system PATH. For debugging, direct DB manipulation, and deployment details see [docs/guides/preview-deployments.md](./docs/guides/preview-deployments.md).
+**Upstream OpenCouncil only; does not apply to Glasshouse.** Upstream runs PR previews on its own NixOS droplet (see [docs/guides/preview-deployments.md](./docs/guides/preview-deployments.md)). Glasshouse has no PR previews and no preview workflows. Its only deployed environment is staging, `glasshouse.greerso.com`, on Openship. Do not SSH to upstream hosts.
 
 ## Documentation
 
@@ -191,7 +187,7 @@ Multi-channel delivery in `src/lib/notifications/`:
 | Service | Purpose | Key Files |
 |---------|---------|-----------|
 | Anthropic Claude | AI summaries | `src/lib/ai.ts` |
-| MCP server | AI-assistant access (opencouncil.gr/mcp) | `src/lib/mcp/` |
+| MCP server | AI-assistant access (`/mcp` on the app host) | `src/lib/mcp/` |
 | Elasticsearch | Full-text search | `src/lib/search/` |
 | Resend | Email auth & notifications | Auth config, `src/lib/notifications/` |
 | Bird API | WhatsApp/SMS | `src/lib/notifications/bird.ts` |
@@ -325,7 +321,7 @@ The push comment above is always necessary. This rule covers comments on a pull 
 Do not narrate each step. Do not repeat what the diff already shows.
 
 **Build Verification**:
-- Run `npm run build` **once after all changes are complete** — not after every individual step
+- Run the production build **once after all changes are complete** — not after every individual step. Either build script fails at page-data collection without the env vars; use the `npm run production:build` command with env vars from the Development section above
 - For schema changes: run `npm run prisma:generate` before building
 - Quick TypeScript check without full build: `npx tsc --noEmit`
 - **Tests**: `npm test` and `npm run test:integration` are fast — run them between changes to catch regressions early
