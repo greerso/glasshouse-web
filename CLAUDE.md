@@ -13,11 +13,11 @@ Run commands (`npm`, `npx`, etc.) directly. Optionally, use `nix develop` for a 
 ### Development
 - `npm run dev` - Start development server with Turbo, bound to 0.0.0.0 for mobile preview
 - `npm run dev:fast` - Dev server with increased memory and telemetry disabled
-- `npm run build` - Production build. Outside the Docker image build, run it as `SKIP_ENV_VALIDATION=1 ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run build` (page-data collection constructs the Elasticsearch client at import time; same values as the `Dockerfile`).
+- `npm run build` - Production build. Outside the Docker image build, run it as `SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
 - `npm run start` - Start production server
 
 ### Testing
-- `npm test` - Run all tests (Jest + React Testing Library); timezone-independent
+- `npm test` - Run all tests (Jest + React Testing Library); passes under any `TZ`
 - `npm test -- path/to/file.test.ts` - Run specific test file
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:integration` - Run integration tests with testcontainers
@@ -70,7 +70,7 @@ To verify a change in a running app (e.g. during PR review) without the magic-li
 
 ## Preview Server
 
-**Upstream OpenCouncil only; does not apply to Glasshouse.** Upstream runs PR previews on its own NixOS droplet (see [docs/guides/preview-deployments.md](./docs/guides/preview-deployments.md)). Glasshouse has no PR previews and no preview workflows (no GitHub Actions). Its only deployed environment is staging, `glasshouse.greerso.com`, on Openship. Do not SSH to upstream hosts.
+**Upstream OpenCouncil only; does not apply to Glasshouse.** Upstream runs PR previews on its own NixOS droplet (see [docs/guides/preview-deployments.md](./docs/guides/preview-deployments.md)). Glasshouse has no PR previews and no preview workflows. Its only deployed environment is staging, `glasshouse.greerso.com`, on Openship. Do not SSH to upstream hosts.
 
 ## Documentation
 

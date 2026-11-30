@@ -1,5 +1,7 @@
 # GitHub Secrets
 
+> Upstream OpenCouncil only. Glasshouse removed the preview workflows (no GitHub Actions), so none of these secrets or the `preview` environment are used here.
+
 ## Repository secrets
 
 Available to all workflows (`Settings > Secrets and variables > Actions`).
