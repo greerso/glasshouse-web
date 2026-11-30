@@ -42,7 +42,7 @@ When you need to query the database directly (e.g. to find test data, verify sta
 **Before connecting, check which database `.env` points to:**
 - Read `DATABASE_URL` from `.env` and inspect the connection string
 - **Local** (e.g. `localhost`): safe to read and write freely
-- **Staging** (Glasshouse staging on Openship, `glasshouse.greerso.com`): safe to read, be careful with writes. Only treat a host as staging when you have confirmed it is Glasshouse staging; a non-local dev database counts as production until confirmed.
+- **Staging** (Glasshouse staging on Openship, `glasshouse.greerso.com`): safe to read, be careful with writes. Only treat a host as staging when you have confirmed it is Glasshouse staging; any other non-local database, including a dev database, counts as production.
 - **CRITICAL: Production**: any non-local `DATABASE_URL` you have not confirmed as staging. **DO NOT connect.** Inform the user that `DATABASE_URL` points to a possible production database and ask how they want to proceed. Never run queries against production without explicit user approval. (Upstream OpenCouncil host names such as `stagpool` or `production` do not apply to this fork.)
 
 **Schema discovery:**
@@ -321,7 +321,7 @@ The push comment above is always necessary. This rule covers comments on a pull 
 Do not narrate each step. Do not repeat what the diff already shows.
 
 **Build Verification**:
-- Run `npm run build` **once after all changes are complete** — not after every individual step
+- Run the production build **once after all changes are complete** — not after every individual step. Either build script fails at page-data collection without the env vars; use the `npm run production:build` command with env vars from the Development section above
 - For schema changes: run `npm run prisma:generate` before building
 - Quick TypeScript check without full build: `npx tsc --noEmit`
 - **Tests**: `npm test` and `npm run test:integration` are fast — run them between changes to catch regressions early
