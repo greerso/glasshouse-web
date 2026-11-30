@@ -1,5 +1,7 @@
 # PR Preview Deployments
 
+> Upstream OpenCouncil only. Glasshouse removed the preview workflows (no GitHub Actions); this guide is kept for reference.
+
 Automated per-PR preview environments on a NixOS droplet. Each PR gets a subdomain (`pr-123.preview.opencouncil.gr`), a systemd service, and Caddy reverse proxy entry. All previews share a staging database.
 
 ## How It Works

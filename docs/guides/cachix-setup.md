@@ -1,5 +1,7 @@
 # Cachix Setup
 
+> Upstream OpenCouncil only. Glasshouse removed the preview workflows (no GitHub Actions); this guide is kept for reference.
+
 Cachix is a hosted binary cache for Nix. The preview deployment system builds once in GitHub Actions and pushes to Cachix, so the droplet pulls pre-built artifacts instead of rebuilding.
 
 For full context on how Cachix fits into the preview system, see [Preview Deployments](./preview-deployments.md).

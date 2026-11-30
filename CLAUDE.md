@@ -13,7 +13,7 @@ Run commands (`npm`, `npx`, etc.) directly. Optionally, use `nix develop` for a 
 ### Development
 - `npm run dev` - Start development server with Turbo, bound to 0.0.0.0 for mobile preview
 - `npm run dev:fast` - Dev server with increased memory and telemetry disabled
-- `npm run build` - Production build. Outside the Docker image build, run it as `SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
+- `npm run production:build` - Production build (what the `Dockerfile` runs; plain `npm run build` fails at page-data collection without these env vars). Outside the Docker image build, run it as `SKIP_ENV_VALIDATION=1 SKIP_FULL_SITEMAP=true ELASTICSEARCH_URL=http://localhost:9200 ELASTICSEARCH_API_KEY=dummy npm run production:build` (page-data collection constructs the Elasticsearch client at import time; same command and values as the `Dockerfile`).
 - `npm run start` - Start production server
 
 ### Testing
