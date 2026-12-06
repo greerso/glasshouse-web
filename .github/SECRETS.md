@@ -1,6 +1,6 @@
 # GitHub Secrets
 
-> Upstream OpenCouncil only, except `CACHIX_AUTH_TOKEN`, which `.github/workflows/ci.yml` still uses. Glasshouse removed the preview workflows, so the preview secrets and the `preview` environments are unused here.
+> Upstream OpenCouncil only. Glasshouse removed all GitHub Actions workflows (`ci.yml`, `preview-deploy.yml`, `preview-cleanup.yml`), so these secrets and the `preview` environments are unused here.
 
 ## Repository secrets
 

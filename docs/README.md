@@ -34,8 +34,8 @@ Deep dives into specific features — architecture, data flow, and implementatio
 Procedures for working with the deployed environments.
 
 - **[guides/database-access.md](./guides/database-access.md)** — Database roles (readonly, readandwrite), copying production data with `scripts/copy_db.sh`, connecting locally to remote databases
-- **[guides/preview-deployments.md](./guides/preview-deployments.md)** — Automated per-PR preview environments: GitHub Actions flow, NixOS droplet, port mapping, Caddy config
-- **[guides/cachix-setup.md](./guides/cachix-setup.md)** — Nix binary cache configuration for preview deployment builds
+- **[guides/preview-deployments.md](./guides/preview-deployments.md)** — *(Upstream OpenCouncil only)* Automated per-PR preview environments: GitHub Actions flow, NixOS droplet, port mapping, Caddy config
+- **[guides/cachix-setup.md](./guides/cachix-setup.md)** — *(Upstream OpenCouncil only)* Nix binary cache configuration for preview deployment and CI builds
 - **[admin-alerts.md](./admin-alerts.md)** — Discord webhook setup for system event notifications
 - **[google-calendar-setup.md](./google-calendar-setup.md)** — OAuth 2.0 setup for Google Calendar integration
 

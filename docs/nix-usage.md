@@ -95,23 +95,25 @@ When `TASK_API_URL` is configured in `.env`, the dev runner will check if the ta
 
 ### Preview Database (--preview-db=N)
 
-When testing against a preview deployment's database locally (e.g., running cron jobs or admin tools against a PR's data), use `--preview-db=N` where N is the **opencouncil** PR number:
+> **Upstream OpenCouncil only.** Glasshouse removed `--preview-db` from `flake.nix` and has no PR preview server; do not SSH to upstream hosts.
+
+When testing against an upstream preview deployment's database locally (e.g., running cron jobs or admin tools against a PR's data), upstream used `--preview-db=N` where N is the **opencouncil** PR number:
 
 ```bash
 nix run .#dev -- --preview-db=193
 ```
 
-Can be combined with `--preview-tasks=M` to also connect to a tasks preview (where M is the **opencouncil-tasks** PR number):
+Can be combined with `--preview-tasks=M` (also upstream OpenCouncil only) to connect to a tasks preview (where M is the **opencouncil-tasks** PR number):
 
 ```bash
 nix run .#dev -- --preview-db=193 --preview-tasks=26
 ```
 
-**Prerequisites:**
-- `OC_PREVIEW_SSH` must be set to the SSH target for the preview server:
+**Prerequisites (upstream only):**
+- `OC_PREVIEW_SSH` set to the SSH target for the upstream preview server:
   ```bash
   # In .env or exported
-  OC_PREVIEW_SSH=root@159.89.98.26
+  OC_PREVIEW_SSH=<user>@<preview-host>
   ```
 - Your SSH key must be in the server's `authorized_keys`
 
