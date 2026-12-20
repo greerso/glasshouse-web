@@ -6,7 +6,7 @@ type SentryQueryParams = NonNullable<NonNullable<ErrorEvent['request']>['query_s
 const REDACTED = '[Filtered]';
 
 const SENSITIVE_KEY_PATTERN =
-  /authorization|cookie|token|secret|password|passwd|api[-_]?key|session|credential|private[-_]?key|jwt|bearer|csrf|xsrf/i;
+  /authorization|cookie|token|secret|password|passwd|api[-_]?key|session|credential|private[-_]?key|jwt|bearer|csrf|xsrf|email/i;
 
 const INLINE_SECRET_PATTERNS: ReadonlyArray<{ pattern: RegExp; replacement: string }> = [
   {
@@ -15,7 +15,7 @@ const INLINE_SECRET_PATTERNS: ReadonlyArray<{ pattern: RegExp; replacement: stri
   },
   {
     pattern:
-      /\b((?:__Secure-|__Host-)?(?:authjs|next-auth)\.session-token|(?:(?:session|access|refresh|csrf|api)[_-]?)?token|api[_-]?key|password|secret)=([^;\s&]+)/gi,
+      /\b((?:__Secure-|__Host-)?(?:authjs|next-auth)\.session-token|(?:(?:session|access|refresh|csrf|api)[_-]?)?token|api[_-]?key|password|secret|email)=([^;\s&]+)/gi,
     replacement: `$1=${REDACTED}`,
   },
 ];

@@ -190,6 +190,31 @@ describe('owlee server-side error tracking', () => {
       expect(contextPayload.path).toContain('city=thompsons-station');
       expect(mockedSentry.captureException).toHaveBeenCalledWith(err);
     });
+
+    it('filters the email address from a magic-link callback path', () => {
+      mockedSentry.isInitialized.mockReturnValue(true);
+      const setContext = jest.fn();
+      mockedSentry.withScope.mockImplementation((arg1, arg2) => {
+        const callback = typeof arg1 === 'function' ? arg1 : arg2;
+        if (typeof callback !== 'function') {
+          return undefined;
+        }
+        return callback({ setTag: jest.fn(), setContext } as unknown as Sentry.Scope);
+      });
+
+      captureOwleeRequestError(
+        new Error('db timeout'),
+        {
+          method: 'GET',
+          path: '/api/auth/callback/resend?callbackUrl=%2Fen&token=abc&email=person%40example.com',
+        },
+        { routerKind: 'App Router', routePath: '/api/auth/[...nextauth]', routeType: 'route' }
+      );
+
+      const contextPayload = setContext.mock.calls[0][1] as { path: string };
+      expect(contextPayload.path).not.toContain('person');
+      expect(contextPayload.path).toContain('callbackUrl=%2Fen');
+    });
   });
 
   describe('scrubOwleeEvent', () => {
