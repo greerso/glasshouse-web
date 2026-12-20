@@ -17,11 +17,20 @@ export const onRequestError: Instrumentation.onRequestError = async (
   request,
   context
 ) => {
-  // Log first so we get visibility even if Discord fails.
+  // Log first so we get visibility even if Owlee or Discord fails.
   console.error(
     `[onRequestError] ${context.routeType} ${context.routePath} (${request.method} ${request.path}):`,
     error
   );
+
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    try {
+      const { captureOwleeRequestError } = await import('@/lib/owlee');
+      captureOwleeRequestError(error, request, context);
+    } catch (captureError) {
+      console.error('[owlee] failed to capture request error:', captureError);
+    }
+  }
 
   // Skip Discord in dev so local errors don't spam the team channel.
   if (process.env.NODE_ENV === 'development') return;
