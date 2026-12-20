@@ -5,8 +5,10 @@
 import { registerInitialCache } from '@fortedigital/nextjs-cache-handler/instrumentation';
 import CacheHandler from '../cache-handler.mjs';
 import prisma from '@/lib/db/prisma';
+import { initOwlee } from '@/lib/owlee';
 
 export async function runNodeInstrumentation() {
+  initOwlee();
   await registerInitialCache(CacheHandler);
 
   // Prisma boot probe.

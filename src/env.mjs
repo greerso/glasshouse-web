@@ -59,6 +59,11 @@ export const env = createEnv({
     // Discord Admin Alerts
     DISCORD_WEBHOOK_URL: z.string().url().optional(),
 
+    // Self-hosted Owlee error tracking (Sentry-compatible server-side DSN).
+    // Leave unset to disable server-side error reporting.
+    OWLEE_SENTRY_DSN: z.string().optional(),
+    SENTRY_DSN: z.string().optional(),
+
     // Bird API for WhatsApp/SMS notifications
     BIRD_API_KEY: z.string().optional(),
     BIRD_WORKSPACE_ID: z.string().optional(),
@@ -137,6 +142,8 @@ export const env = createEnv({
     ELASTICSEARCH_INDEX: process.env.ELASTICSEARCH_INDEX,
     DEPLOYMENT_ENV: process.env.DEPLOYMENT_ENV,
     DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL,
+    OWLEE_SENTRY_DSN: process.env.OWLEE_SENTRY_DSN,
+    SENTRY_DSN: process.env.SENTRY_DSN,
     BIRD_API_KEY: process.env.BIRD_API_KEY,
     BIRD_WORKSPACE_ID: process.env.BIRD_WORKSPACE_ID,
     BIRD_WHATSAPP_CHANNEL_ID: process.env.BIRD_WHATSAPP_CHANNEL_ID,
