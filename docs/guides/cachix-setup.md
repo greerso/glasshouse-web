@@ -1,6 +1,6 @@
 # Cachix Setup
 
-> The preview-deployment parts (the droplet, step 4, the `CACHIX_CACHE_NAME` secret) are upstream OpenCouncil only: Glasshouse removed the preview workflows. `.github/workflows/ci.yml` still uses Cachix, but it hard-codes the upstream cache name (`name: opencouncil`) and reads only the `CACHIX_AUTH_TOKEN` secret. Creating a new cache (step 1) has no effect on CI unless you also change `name:` in `ci.yml`.
+> Upstream OpenCouncil only. Glasshouse removed all GitHub Actions workflows (`ci.yml`, `preview-deploy.yml`, `preview-cleanup.yml`); this guide is kept for reference.
 
 Cachix is a hosted binary cache for Nix. The preview deployment system builds once in GitHub Actions and pushes to Cachix, so the droplet pulls pre-built artifacts instead of rebuilding.
 

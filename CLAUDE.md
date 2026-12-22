@@ -286,6 +286,8 @@ The condition must use `process.env.NODE_ENV === 'development'` directly (not vi
 
 ### Git Workflow
 
+**Branches**: Target Glasshouse PRs at the `glasshouse` branch (`gh pr create --base glasshouse`). `main` tracks upstream `schemalabz/opencouncil` unmodified.
+
 **Commit organization on feature branches**:
 When working on a branch with existing commits, new changes must be categorized:
 - **Fixup commits** (`fixup! <original commit message>`): Changes that modify, improve, or clean up code introduced by an existing commit on the branch. Use the `fixup!` prefix with the exact original commit message so `git rebase -i --autosquash` can squash them automatically.
@@ -325,6 +327,7 @@ Do not narrate each step. Do not repeat what the diff already shows.
 - For schema changes: run `npm run prisma:generate` before building
 - Quick TypeScript check without full build: `npx tsc --noEmit`
 - **Tests**: `npm test` and `npm run test:integration` are fast — run them between changes to catch regressions early
+- **No GitHub Actions**: `.github/workflows/ci.yml` was removed. Equivalent local checks: `nix flake check --print-build-logs` where Nix is installed (runs `npm run lint -- --max-warnings 0`, `npx tsc --project tsconfig.jest.json --noEmit`, and unit tests; note `ingestSubject.test.ts` has a pre-existing `TS2339` union-narrowing error under `tsc --noEmit`), plus `npm run typecheck -w notis && npm test -w notis && SKIP_ENV_VALIDATION=1 npm run build -w notis` when touching `services/notis`.
 - **`package-lock.json` changes need no extra step**: the Nix build (`importNpmLock`) reads dependency hashes directly from the lockfile.
 
 ### TypeScript
